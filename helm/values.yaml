@@ -1,0 +1,43 @@
+global:
+  LLM:
+   azure_ai:
+    LLM_CONFIG_API: "###LLM_CONFIG_API###"
+    MCP_SCM_URL: "###MCP_SCM_URL###"
+    AZURE_OPENAI_API_VERSION: "###AZURE_OPENAI_API_VERSION###"
+    HOST: "###HOST###"  #HOST value will be 0.0.0.0"
+
+  AUTHENTICATOR:
+    AZURE_ADO:
+      enabled: false
+      REDIRECT_URI: ""
+      CLIENT_ID: ""
+      TENANT_ID: ""
+      CLIENT_SECRET: ""
+      COKKIE_SECRET: ""
+    KEYCLOAK:
+      KEYCLOAK_BASE_URL: "###KEYCLOAK_BASE_URL###" 
+      KEYCLOAK_REALM: "###KEYCLOAK_REALM###"
+      KEYCLOAK_CLIENT_ID: "###KEYCLOAK_CLIENT_ID###"
+      KEYCLOAK_CLIENT_SECRET: "###KEYCLOAK_CLIENT_SECRET###"
+
+replicaCount: 1  
+
+image:
+  repository:  aiindevops.azurecr.io/aiindevops/poc/codestructure
+  tag: v40
+  pullPolicy: Always
+
+imagePullSecrets:
+  - name: acr-regcred
+
+service:
+  name: codestructure
+  type: ClusterIP            
+  port: 8001  
+
+ingress:
+  enabled: true
+  className: "nginx"
+  host: "###HOST###"
+  path: /codestructure
+  pathType: ImplementationSpecific
