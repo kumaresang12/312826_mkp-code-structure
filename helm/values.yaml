@@ -6,6 +6,11 @@ global:
     AZURE_OPENAI_API_VERSION: "###AZURE_OPENAI_API_VERSION###"
     HOST: "###HOST###"  #HOST value will be 0.0.0.0"
 
+   AGENT:
+    HOST: "###HOST###"  #HOST value will be 0.0.0.0"
+    AGENT_PUBLIC_URL: "###AGENT_PUBLIC_URL###"
+    AGENT_BASE_PATH: /codestructure
+
   AUTHENTICATOR:
     AZURE_ADO:
       enabled: false
@@ -36,7 +41,7 @@ service:
   port: 8001  
 
 ingress:
-  enabled: true
+  enabled: false
   className: "nginx"
   host: "###HOST###"
   path: /codestructure
