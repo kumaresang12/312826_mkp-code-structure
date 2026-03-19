@@ -4,7 +4,6 @@ global:
     LLM_CONFIG_API: "###LLM_CONFIG_API###"
     MCP_SCM_URL: "###MCP_SCM_URL###"
     AZURE_OPENAI_API_VERSION: "###AZURE_OPENAI_API_VERSION###"
-    HOST: "###HOST###"  #HOST value will be 0.0.0.0"
 
    AGENT:
     HOST: "###HOST###"  #HOST value will be 0.0.0.0"
