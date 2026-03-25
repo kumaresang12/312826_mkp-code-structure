@@ -179,10 +179,7 @@ def clone_repo_fallback(
     if not repo_url.startswith(("http://", "https://")):
         raise ValueError(f"Invalid repo_url (missing scheme): {repo_url}")
 
-    if repo_url.startswith("https://"):
-        auth_url = repo_url.replace("https://", f"https://{username}:{git_pat}@", 1)
-    else:
-        auth_url = repo_url.replace("http://", f"http://{username}:{git_pat}@", 1)
+    auth_url = repo_url.replace("https://", f"https://{username}:{git_pat}@", 1)
 
     cmd = ["git", "clone", "--verbose", "--branch", branch, "--", auth_url, str(tmp_dir)]
 
