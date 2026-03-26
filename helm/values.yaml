@@ -4,7 +4,11 @@ global:
     LLM_CONFIG_API: "###LLM_CONFIG_API###"
     MCP_SCM_URL: "###MCP_SCM_URL###"
     AZURE_OPENAI_API_VERSION: "###AZURE_OPENAI_API_VERSION###"
+
+   AGENT:
     HOST: "###HOST###"  #HOST value will be 0.0.0.0"
+    AGENT_PUBLIC_URL: "###AGENT_PUBLIC_URL###"
+    AGENT_BASE_PATH: /codestructure
 
   AUTHENTICATOR:
     AZURE_ADO:
@@ -36,7 +40,7 @@ service:
   port: 8001  
 
 ingress:
-  enabled: true
+  enabled: false
   className: "nginx"
   host: "###HOST###"
   path: /codestructure
