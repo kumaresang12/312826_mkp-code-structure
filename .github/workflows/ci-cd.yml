@@ -91,5 +91,6 @@ jobs:
           "global.config.AGENT_PUBLIC_URL": "${{ secrets.AGENT_PUBLIC_URL }}",
           "global.config.AGENT_BASE_PATH": "${{ secrets.AGENT_BASE_PATH }}",
           "global.config.HOST_PORT": "${{ secrets.HOST_PORT }}",
-          "global.config.PORT": "${{ secrets.PORT }}"
+          "global.config.PORT": "${{ secrets.PORT }}",
+          "global.config.LLM_CONFIG_API": "${{ secrets.LLM_CONFIG_API }}"
         }
