@@ -74,5 +74,5 @@ spec:
               valueFrom:
                 secretKeyRef:
                   name: codestructure-secrets
-                  key: HOST
+                  key: HOST_PORT
 
