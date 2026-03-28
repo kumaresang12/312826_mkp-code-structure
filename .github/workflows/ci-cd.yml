@@ -61,7 +61,7 @@ jobs:
       pr-number: ${{ github.event.pull_request.number || '' }}
 
       # Build
-      ecr-repository: reinvention-ai/security-agent
+      ecr-repository: reinvention-ai/codestructure-agent
       dockerfile: Dockerfile
       python-version: '3.11'
       skip-tests: true
