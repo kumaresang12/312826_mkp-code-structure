@@ -13,3 +13,4 @@ global:
     KEYCLOAK_CLIENT_SECRET: "###KEYCLOAK_CLIENT_SECRET###"
     PORT: "###PORT###"
     HOST_PORT: "###HOST_PORT###"
+    LLM_CONFIG_API: "###LLM_CONFIG_API###"
