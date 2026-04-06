@@ -1,34 +1,23 @@
 global:
-  LLM:
-   azure_ai:
-    LLM_CONFIG_API: "###LLM_CONFIG_API###"
+  codestructure:
+    image: ###codestructure###
+  config:
     MCP_SCM_URL: "###MCP_SCM_URL###"
     AZURE_OPENAI_API_VERSION: "###AZURE_OPENAI_API_VERSION###"
-
-   AGENT:
-    HOST: "###HOST###"  #HOST value will be 0.0.0.0"
+    HOST: "###HOST###"
     AGENT_PUBLIC_URL: "###AGENT_PUBLIC_URL###"
-    AGENT_BASE_PATH: /codestructure
-
-  AUTHENTICATOR:
-    AZURE_ADO:
-      enabled: false
-      REDIRECT_URI: ""
-      CLIENT_ID: ""
-      TENANT_ID: ""
-      CLIENT_SECRET: ""
-      COKKIE_SECRET: ""
-    KEYCLOAK:
-      KEYCLOAK_BASE_URL: "###KEYCLOAK_BASE_URL###" 
-      KEYCLOAK_REALM: "###KEYCLOAK_REALM###"
-      KEYCLOAK_CLIENT_ID: "###KEYCLOAK_CLIENT_ID###"
-      KEYCLOAK_CLIENT_SECRET: "###KEYCLOAK_CLIENT_SECRET###"
+    AGENT_BASE_PATH: "###AGENT_BASE_PATH###"
+    KEYCLOAK_BASE_URL: "###KEYCLOAK_BASE_URL###"
+    KEYCLOAK_REALM: "###KEYCLOAK_REALM###"
+    KEYCLOAK_CLIENT_ID: "###KEYCLOAK_CLIENT_ID###"
+    KEYCLOAK_CLIENT_SECRET: "###KEYCLOAK_CLIENT_SECRET###"
+    PORT: "###PORT###"
 
 replicaCount: 1  
 
 image:
-  repository:  aiindevops.azurecr.io/aiindevops/poc/codestructure
-  tag: v40
+  repository: ""
+  tag: ""
   pullPolicy: Always
 
 imagePullSecrets:

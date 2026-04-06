@@ -16,7 +16,7 @@ spec:
         {{- toYaml .Values.imagePullSecrets | nindent 8 }}
       containers:
         - name: codestructure
-          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          image: "{{ default .Values.global.codestructure.image }}"
           ports:
             - containerPort: 8501
           env:
@@ -74,5 +74,5 @@ spec:
               valueFrom:
                 secretKeyRef:
                   name: codestructure-secrets
-                  key: HOST
+                  key: HOST_PORT
 
