@@ -1,0 +1,36 @@
+global:
+  codestructure:
+    image: ###codestructure###
+  config:
+    MCP_SCM_URL: "###MCP_SCM_URL###"
+    AZURE_OPENAI_API_VERSION: "###AZURE_OPENAI_API_VERSION###"
+    HOST: "###HOST###"
+    AGENT_PUBLIC_URL: "###AGENT_PUBLIC_URL###"
+    AGENT_BASE_PATH: "###AGENT_BASE_PATH###"
+    KEYCLOAK_BASE_URL: "###KEYCLOAK_BASE_URL###"
+    KEYCLOAK_REALM: "###KEYCLOAK_REALM###"
+    KEYCLOAK_CLIENT_ID: "###KEYCLOAK_CLIENT_ID###"
+    KEYCLOAK_CLIENT_SECRET: "###KEYCLOAK_CLIENT_SECRET###"
+    PORT: "###PORT###"
+
+replicaCount: 1  
+
+image:
+  repository: ""
+  tag: ""
+  pullPolicy: Always
+
+imagePullSecrets:
+  - name: acr-regcred
+
+service:
+  name: codestructure
+  type: ClusterIP            
+  port: 8001  
+
+ingress:
+  enabled: false
+  className: "nginx"
+  host: "###HOST###"
+  path: /codestructure
+  pathType: ImplementationSpecific

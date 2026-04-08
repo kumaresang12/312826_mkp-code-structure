@@ -1,0 +1,78 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: codestructure
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: codestructure
+  template:
+    metadata:
+      labels:
+        app: codestructure
+    spec:
+      imagePullSecrets:
+        {{- toYaml .Values.imagePullSecrets | nindent 8 }}
+      containers:
+        - name: codestructure
+          image: "{{ default .Values.global.codestructure.image }}"
+          ports:
+            - containerPort: 8501
+          env:
+            - name: KEYCLOAK_BASE_URL
+              valueFrom:
+                secretKeyRef:
+                  name: codestructure-secrets
+                  key: KEYCLOAK_BASE_URL
+            - name: KEYCLOAK_REALM
+              valueFrom:
+                secretKeyRef:
+                  name: codestructure-secrets
+                  key: KEYCLOAK_REALM
+            - name: KEYCLOAK_CLIENT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: codestructure-secrets
+                  key: KEYCLOAK_CLIENT_ID
+            - name: KEYCLOAK_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: codestructure-secrets
+                  key: KEYCLOAK_CLIENT_SECRET
+            - name: LLM_CONFIG_API
+              valueFrom:
+                secretKeyRef:
+                  name: codestructure-secrets
+                  key: LLM_CONFIG_API
+            - name: PORT
+              valueFrom:
+                secretKeyRef:
+                  name: codestructure-secrets
+                  key: PORT
+            - name: AGENT_PUBLIC_URL
+              valueFrom:
+                secretKeyRef:
+                  name: codestructure-secrets
+                  key: AGENT_PUBLIC_URL
+            - name: AGENT_BASE_PATH
+              valueFrom:
+                secretKeyRef:
+                  name: codestructure-secrets
+                  key: AGENT_BASE_PATH
+            - name: MCP_SCM_URL
+              valueFrom:
+                secretKeyRef:
+                  name: codestructure-secrets
+                  key: MCP_SCM_URL
+            - name: AZURE_OPENAI_API_VERSION
+              valueFrom:
+                secretKeyRef:
+                  name: codestructure-secrets
+                  key: AZURE_OPENAI_API_VERSION
+            - name: HOST
+              valueFrom:
+                secretKeyRef:
+                  name: codestructure-secrets
+                  key: HOST_PORT
+
