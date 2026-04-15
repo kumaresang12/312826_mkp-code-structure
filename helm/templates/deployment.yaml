@@ -19,6 +19,8 @@ spec:
           image: "{{ default .Values.global.codestructure.image }}"
           ports:
             - containerPort: 8501
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
           env:
             - name: KEYCLOAK_BASE_URL
               valueFrom:

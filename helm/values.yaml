@@ -28,6 +28,14 @@ service:
   type: ClusterIP            
   port: 8001  
 
+resources: 
+  limits:
+    cpu: 4000m
+    memory: 4000Mi
+  requests:
+    cpu: 2000m
+    memory: 2000Mi
+
 ingress:
   enabled: false
   className: "nginx"
