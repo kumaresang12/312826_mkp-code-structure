@@ -26,7 +26,8 @@ imagePullSecrets:
 service:
   name: codestructure
   type: ClusterIP            
-  port: 8001  
+  port: 8001
+  HOST_PORT: 0.0.0.0
 
 resources: 
   limits:
