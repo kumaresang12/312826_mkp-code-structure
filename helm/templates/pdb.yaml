@@ -2,7 +2,6 @@ apiVersion: policy/v1
 kind: PodDisruptionBudget
 metadata:
   name: codestructure
-  namespace: marketplace
 spec:
   minAvailable: 1
   selector:
