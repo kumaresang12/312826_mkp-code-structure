@@ -2,7 +2,6 @@ apiVersion: autoscaling/v2
 kind: HorizontalPodAutoscaler
 metadata:
   name: codestructure
-  namespace: marketplace
 spec:
   scaleTargetRef:
     apiVersion: apps/v1
