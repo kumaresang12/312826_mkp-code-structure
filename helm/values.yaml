@@ -1,35 +1,28 @@
-global:
-  codestructure:
-    image: ###codestructure###
-  config:
-    MCP_SCM_URL: "###MCP_SCM_URL###"
-    AZURE_OPENAI_API_VERSION: "###AZURE_OPENAI_API_VERSION###"
-    HOST: "###HOST###"
-    AGENT_PUBLIC_URL: "###AGENT_PUBLIC_URL###"
-    AGENT_BASE_PATH: "###AGENT_BASE_PATH###"
-    KEYCLOAK_BASE_URL: "###KEYCLOAK_BASE_URL###"
-    KEYCLOAK_REALM: "###KEYCLOAK_REALM###"
-    KEYCLOAK_CLIENT_ID: "###KEYCLOAK_CLIENT_ID###"
-    KEYCLOAK_CLIENT_SECRET: "###KEYCLOAK_CLIENT_SECRET###"
-    PORT: "###PORT###"
-
-replicaCount: 1  
+replicaCount: 1
 
 image:
   repository: ""
   tag: ""
   pullPolicy: Always
 
-imagePullSecrets:
-  - name: acr-regcred
+# Static environment variables (hardcoded, same across all environments)
+# Populated at deploy time by the CI/CD pipeline from deploy/values.yaml
+env: {}
+
+# Dynamic configuration populated by CI/CD
+global:
+  codestructure:
+    image: ""
+  config: {}
+  secrets: {}
 
 service:
   name: codestructure
-  type: ClusterIP            
+  type: ClusterIP
   port: 8001
   HOST_PORT: 0.0.0.0
 
-resources: 
+resources:
   limits:
     cpu: 4000m
     memory: 4000Mi
@@ -37,9 +30,21 @@ resources:
     cpu: 2000m
     memory: 2000Mi
 
+livenessProbe:
+  enabled: true
+  path: /.well-known/agent.json
+  initialDelaySeconds: 30
+  periodSeconds: 20
+
+readinessProbe:
+  enabled: true
+  path: /.well-known/agent.json
+  initialDelaySeconds: 15
+  periodSeconds: 10
+
 ingress:
   enabled: false
   className: "nginx"
-  host: "###HOST###"
+  host: ""
   path: /codestructure
   pathType: ImplementationSpecific
