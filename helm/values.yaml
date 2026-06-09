@@ -31,13 +31,13 @@ resources:
     memory: 2000Mi
 
 livenessProbe:
-  enabled: true
+  enabled: false
   path: /.well-known/agent.json
   initialDelaySeconds: 30
   periodSeconds: 20
 
 readinessProbe:
-  enabled: true
+  enabled: false
   path: /.well-known/agent.json
   initialDelaySeconds: 15
   periodSeconds: 10
