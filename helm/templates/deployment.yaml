@@ -24,7 +24,7 @@ spec:
           {{- end }}
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           ports:
-            - containerPort: {{ .Values.service.port }}
+            - containerPort: {{ .Values.service.PORT }}
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
           env: []
