@@ -1,16 +1,16 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: codestructure
+  name: {{ include "codestructure.name" . }}
 spec:
   replicas: {{ .Values.replicaCount }}
   selector:
     matchLabels:
-      app: codestructure
+      app: {{ include "codestructure.name" . }}
   template:
     metadata:
       labels:
-        app: codestructure
+        app: {{ include "codestructure.name" . }}
         app.kubernetes.io/name: code-structure
     spec:
       containers:
@@ -27,10 +27,13 @@ spec:
             - containerPort: {{ .Values.service.port }}
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
-          env:
-            {{- range $key, $value := .Values.env }}
-            - name: {{ $key }}
-              value: {{ $value | quote }}
+          env: []
+          envFrom:
+            - configMapRef:
+                name: {{ include "codestructure.name" . }}
+            {{- if .Values.global.secrets }}
+            - secretRef:
+                name: {{ include "codestructure.name" . }}-secrets
             {{- end }}
           {{- if .Values.livenessProbe.enabled }}
           livenessProbe:
