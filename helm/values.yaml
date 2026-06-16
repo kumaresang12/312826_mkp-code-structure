@@ -1,3 +1,19 @@
+global:
+  codestructure:
+    image: ""
+  config: {}
+  secrets:
+    MCP_SCM_URL: ""
+    AZURE_OPENAI_API_VERSION: ""
+    HOST: ""
+    AGENT_PUBLIC_URL: ""
+    AGENT_BASE_PATH: ""
+    KEYCLOAK_BASE_URL: ""
+    KEYCLOAK_REALM: ""
+    KEYCLOAK_CLIENT_ID: ""
+    KEYCLOAK_CLIENT_SECRET: ""
+    PORT: ""
+
 replicaCount: 1
 
 image:
@@ -8,13 +24,6 @@ image:
 # Static environment variables (hardcoded, same across all environments)
 # Populated at deploy time by the CI/CD pipeline from deploy/values.yaml
 env: {}
-
-# Dynamic configuration populated by CI/CD
-global:
-  codestructure:
-    image: ""
-  config: {}
-  secrets: {}
 
 service:
   name: codestructure
