@@ -10,6 +10,4 @@ data:
   {{- if not (kindIs "map" $value) }}
   {{ $key }}: {{ $value | quote }}
   {{- end }}
-  PORT: "{{- .Values.service.PORT }}"
-  HOST_PORT: "{{- .Values.service.HOST_PORT }}"
   {{- end }}
