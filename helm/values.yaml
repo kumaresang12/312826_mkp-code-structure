@@ -28,7 +28,7 @@ env: {}
 service:
   name: codestructure
   type: ClusterIP
-  port: 8001
+  PORT: 8001
   HOST_PORT: 0.0.0.0
 
 resources:
