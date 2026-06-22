@@ -1,4 +1,4 @@
-FROM python:3.11-slim
+FROM python:3.12-slim
 RUN apt-get update && apt-get install -y \
     curl \
     git \
@@ -14,13 +14,17 @@ RUN apt-get update && apt-get install -y \
     libasound2 \
     libatk-bridge2.0-0 \
     libatk1.0-0 \
-    libgtk-3-0 \
-    && rm -rf /var/lib/apt/lists/*
+    libgtk-3-0 
 
 RUN curl -fsSL https://deb.nodesource.com/setup_20.x | bash - \
-    && apt-get install -y nodejs \
-    && npm install -g @mermaid-js/mermaid-cli \
-    && npm cache clean --force
+        && apt-get update \
+        && apt-get install -y nodejs \
+        && npm install -g @mermaid-js/mermaid-cli \
+        && apt-get dist-upgrade -y \
+        && npm cache clean --force \
+        && apt-get autoremove -y \
+        && apt-get clean \
+        && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
@@ -34,4 +38,3 @@ COPY . .
 EXPOSE 8001
 
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8001"]
-
