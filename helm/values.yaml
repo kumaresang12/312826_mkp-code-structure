@@ -31,6 +31,9 @@ service:
   PORT: 8001
   HOST_PORT: 0.0.0.0
 
+secrets:
+  enabled: true
+
 resources:
   limits:
     cpu: 4000m
