@@ -21,60 +21,7 @@ spec:
             - containerPort: 8501
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
-          env:
-            - name: KEYCLOAK_BASE_URL
-              valueFrom:
-                secretKeyRef:
-                  name: codestructure-secrets
-                  key: KEYCLOAK_BASE_URL
-            - name: KEYCLOAK_REALM
-              valueFrom:
-                secretKeyRef:
-                  name: codestructure-secrets
-                  key: KEYCLOAK_REALM
-            - name: KEYCLOAK_CLIENT_ID
-              valueFrom:
-                secretKeyRef:
-                  name: codestructure-secrets
-                  key: KEYCLOAK_CLIENT_ID
-            - name: KEYCLOAK_CLIENT_SECRET
-              valueFrom:
-                secretKeyRef:
-                  name: codestructure-secrets
-                  key: KEYCLOAK_CLIENT_SECRET
-            - name: LLM_CONFIG_API
-              valueFrom:
-                secretKeyRef:
-                  name: codestructure-secrets
-                  key: LLM_CONFIG_API
-            - name: PORT
-              valueFrom:
-                secretKeyRef:
-                  name: codestructure-secrets
-                  key: PORT
-            - name: AGENT_PUBLIC_URL
-              valueFrom:
-                secretKeyRef:
-                  name: codestructure-secrets
-                  key: AGENT_PUBLIC_URL
-            - name: AGENT_BASE_PATH
-              valueFrom:
-                secretKeyRef:
-                  name: codestructure-secrets
-                  key: AGENT_BASE_PATH
-            - name: MCP_SCM_URL
-              valueFrom:
-                secretKeyRef:
-                  name: codestructure-secrets
-                  key: MCP_SCM_URL
-            - name: AZURE_OPENAI_API_VERSION
-              valueFrom:
-                secretKeyRef:
-                  name: codestructure-secrets
-                  key: AZURE_OPENAI_API_VERSION
-            - name: HOST
-              valueFrom:
-                secretKeyRef:
-                  name: codestructure-secrets
-                  key: HOST_PORT
-
+          env: []
+          envFrom:
+          - secretRef:
+              name: codestructure-secrets
