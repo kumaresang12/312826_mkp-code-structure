@@ -1,4 +1,5 @@
 import os
+from pyexpat import model
 import re
 import shutil
 import tempfile
@@ -12,7 +13,7 @@ from app.mcp_client import load_repo
 from app.fetch_llm_configs import fetch_llm_configs
 
 from dotenv import load_dotenv
-from openai import AzureOpenAI
+from litellm import completion
 
 logging.basicConfig(
     level=logging.INFO,
@@ -24,6 +25,9 @@ load_dotenv()
 
 SUPPORTED_EXT = (".py", ".js", ".ts", ".go", ".java")
 CHUNK_SIZE = 10
+LLM_MODEL: Optional[str] = None
+LLM_API_BASE: Optional[str] = None
+LLM_API_KEY: Optional[str] = None
 
 
 try:
@@ -36,23 +40,19 @@ try:
     if not configs:
         raise RuntimeError("No LLM configs returned from Marketplace")
 
-    azure_cfg = next(
+    llm_cfg = next(
         cfg for cfg in configs
-        if cfg["provider"].lower().startswith("azure")
+        if str(cfg.get("agent_orchestrator_name", "")).strip().lower() == "litellm"
     )
 
-    client = AzureOpenAI(
-        api_key=azure_cfg["token"],
-        azure_endpoint=azure_cfg["endpoint"],
-        api_version=os.getenv("AZURE_OPENAI_API_VERSION"),
-    )
-
-    DEPLOYMENT = azure_cfg["model"]
+    LLM_MODEL = llm_cfg["model"]
+    LLM_API_BASE = llm_cfg["endpoint"]
+    LLM_API_KEY = llm_cfg["token"]
 
     logger.info(
         "Agent initialized via Marketplace | provider=%s model=%s",
-        azure_cfg["provider"],
-        DEPLOYMENT,
+        llm_cfg["agent_orchestrator_name"],
+        llm_cfg["model"],
     )
 
 except Exception:
@@ -340,6 +340,9 @@ def extract_mermaid(text: str) -> str:
 def call_llm(code_chunk: List[str]) -> str:
     logger.info("Calling LLM with %d files", len(code_chunk))
 
+    if not LLM_MODEL or not LLM_API_BASE or not LLM_API_KEY:
+        raise RuntimeError("LLM configuration is missing. Marketplace config was not initialized.")
+
     prompt = (
         LLM_PROMPT
         + "\n```"
@@ -347,9 +350,11 @@ def call_llm(code_chunk: List[str]) -> str:
         + "\n```"
     )
 
-    response = client.chat.completions.create(
-        model=DEPLOYMENT,
+    response = completion(
+        model=LLM_MODEL,
         messages=[{"role": "user", "content": prompt}],
+        api_base=LLM_API_BASE,
+        api_key=LLM_API_KEY,
         temperature=0,
         max_tokens=12000
     )
