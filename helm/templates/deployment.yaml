@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: codestructure
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: codestructure
+  template:
+    metadata:
+      labels:
+        app: codestructure
+    spec:
+      imagePullSecrets:
+        {{- toYaml .Values.imagePullSecrets | nindent 8 }}
+      containers:
+        - name: codestructure
+          image: "{{ default .Values.global.codestructure.image }}"
+          ports:
+            - containerPort: 8501
+          resources:
+            {{- toYaml .Values.resources | nindent 12 }}
+          env: []
+          envFrom:
+          - secretRef:
+              name: codestructure-secrets
