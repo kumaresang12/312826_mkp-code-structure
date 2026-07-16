@@ -87,7 +87,6 @@ jobs:
       values_secrets: |-
         {
           "global.config.MCP_SCM_URL": "${{ secrets.MCP_SCM_URL }}",
-          "global.config.AZURE_OPENAI_API_VERSION": "${{ secrets.AZURE_OPENAI_API_VERSION }}",
           "global.config.AGENT_PUBLIC_URL": "${{ secrets.AGENT_PUBLIC_URL }}",
           "global.config.AGENT_BASE_PATH": "${{ secrets.AGENT_BASE_PATH }}",
           "global.config.LLM_CONFIG_API": "${{ secrets.LLM_CONFIG_API }}"
