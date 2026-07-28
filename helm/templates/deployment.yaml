@@ -30,7 +30,7 @@ spec:
           env: []
           envFrom:
             - configMapRef:
-                name: {{ include "codestructure.name" . }}
+                name: {{ include "codestructure.name" . }}-configmap
             - secretRef:
                 name: {{ include "codestructure.name" . }}-secrets
           {{- if .Values.livenessProbe.enabled }}
