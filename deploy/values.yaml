@@ -14,11 +14,6 @@ values:
   HOST:                   "ssm:///${ENVIRONMENT}/riai/marketplace/external_url"
 
   #### From GitHub Secrets ###################################
-  MCP_SCM_URL:              "secret://MKP_SCM_MCP_URL"
-  AZURE_OPENAI_API_VERSION: "secret://MKP_AZURE_OPENAI_API_VERSION"
-  AGENT_PUBLIC_URL:         "secret://MKP_CODESTRUCTURE_AGENT_PUBLIC_URL"
-  AGENT_BASE_PATH:          "secret://MKP_CODESTRUCTURE_AGENT_BASE_PATH"
-  LLM_CONFIG_API:           "secret://MKP_LLM_CONFIG_API"
 
   ##### From workflow environment #################################
   # Set by the environment config files in 312826_ci-cd (environments/*.yaml)
