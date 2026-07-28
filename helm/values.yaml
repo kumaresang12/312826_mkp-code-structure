@@ -1,12 +1,5 @@
 # Flat env vars injected by the deploy workflow (placeholder-resolved)
-env:
-  AGENT_BASE_PATH: /codestructure
-  AGENT_PUBLIC_URL: http://codestructure.{{ default .Release.Namespace }}.svc.cluster.local:8001
-  AZURE_OPENAI_API_VERSION: 2024-02-15-preview
-  LLM_CONFIG_API: http://neumpapi.{{ default .Release.Namespace }}.svc.cluster.local:8030/llmconfig
-  MCP_SCM_URL: http://mcpscm.{{ default .Release.Namespace }}.svc.cluster.local:8002/scm
-  PORT: "{{- .Values.service.PORT }}"
-  HOST_PORT: "{{- .Values.service.HOST_PORT }}"
+env: {}
 
 global:
   codestructure:
@@ -80,3 +73,24 @@ hpa:
 
 secrets:
   create: true
+
+###########Configmap File Values###############
+
+configmap:
+  create: true
+  # The name of the configmap to use.
+  # If not set and create is true, a name is generated using the fullname template
+  name: codestructure-configmap
+  setImmutable: false
+  # Annotations to add to the configmap
+  annotations: {}
+  configmapFromValues:
+    enabled: true
+  configmapContents:
+    AGENT_BASE_PATH: "/codestructure"
+    AGENT_PUBLIC_URL: "http://codestructure.{{ default .Release.Namespace }}.svc.cluster.local:8001"
+    AZURE_OPENAI_API_VERSION: "2024-02-15-preview"
+    LLM_CONFIG_API: "http://neumpapi.{{ default .Release.Namespace }}.svc.cluster.local:8030/llmconfig"
+    MCP_SCM_URL: "http://mcpscm.{{ default .Release.Namespace }}.svc.cluster.local:8002/scm"
+    PORT: "{{- .Values.service.PORT }}"
+    HOST_PORT: "{{- .Values.service.HOST_PORT }}"
