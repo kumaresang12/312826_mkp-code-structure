@@ -1,18 +1,23 @@
+# Flat env vars injected by the deploy workflow (placeholder-resolved)
+env:
+  AGENT_BASE_PATH: /codestructure
+  AGENT_PUBLIC_URL: http://codestructure.{{ default .Release.Namespace }}.svc.cluster.local:8001
+  AZURE_OPENAI_API_VERSION: 2024-02-15-preview
+  LLM_CONFIG_API: http://neumpapi.{{ default .Release.Namespace }}.svc.cluster.local:8030/llmconfig
+  MCP_SCM_URL: http://mcpscm.{{ default .Release.Namespace }}.svc.cluster.local:8002/scm
+  PORT: "{{- .Values.service.PORT }}"
+  HOST_PORT: "{{- .Values.service.HOST_PORT }}"
+
 global:
   codestructure:
     image: ""
   config: {}
   secrets:
-    MCP_SCM_URL: ""
-    AZURE_OPENAI_API_VERSION: ""
     HOST: ""
-    AGENT_PUBLIC_URL: ""
-    AGENT_BASE_PATH: ""
     KEYCLOAK_BASE_URL: ""
     KEYCLOAK_REALM: ""
     KEYCLOAK_CLIENT_ID: ""
     KEYCLOAK_CLIENT_SECRET: ""
-    PORT: ""
 
 replicaCount: 1
 
@@ -20,10 +25,6 @@ image:
   repository: ""
   tag: ""
   pullPolicy: Always
-
-# Static environment variables (hardcoded, same across all environments)
-# Populated at deploy time by the CI/CD pipeline from deploy/values.yaml
-env: {}
 
 service:
   name: codestructure
@@ -60,3 +61,22 @@ ingress:
   host: ""
   path: /codestructure
   pathType: ImplementationSpecific
+
+networkPolicy:
+  enabled: false
+
+pdb:
+  enabled: false
+  minAvailable: 1
+
+hpa:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 10
+  # average total CPU usage per pod (1-100)
+  targetCPUUtilizationPercentage: 80
+  # average memory usage per pod (100Mi-1Gi)
+  # targetMemoryUtilizationPercentage: 80
+
+secrets:
+  create: true
