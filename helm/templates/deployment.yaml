@@ -31,10 +31,8 @@ spec:
           envFrom:
             - configMapRef:
                 name: {{ include "codestructure.name" . }}
-            {{- if .Values.secrets.enabled }}
             - secretRef:
                 name: {{ include "codestructure.name" . }}-secrets
-            {{- end }}
           {{- if .Values.livenessProbe.enabled }}
           livenessProbe:
             httpGet:
