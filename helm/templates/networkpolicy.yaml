@@ -1,11 +1,14 @@
+{{- if .Values.networkPolicy.enabled }}
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: codestructure
+  name: {{ include "common.fullname" . }}
+  labels:
+    {{- include "common.labels" . | nindent 4 }}
 spec:
   podSelector:
     matchLabels:
-      app.kubernetes.io/name: code-structure
+      app.kubernetes.io/name: {{ include "common.name" . }}
   policyTypes:
     - Ingress
     - Egress
@@ -16,6 +19,7 @@ spec:
               kubernetes.io/metadata.name: ingress-nginx
       ports:
         - protocol: TCP
-          port: 8001
+          port: {{ .Values.service.port | default 8000 }}
   egress:
     - {}
+{{- end }}
