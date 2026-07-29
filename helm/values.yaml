@@ -91,6 +91,6 @@ configmap:
     AGENT_PUBLIC_URL: "http://codestructure.{{ default .Release.Namespace }}.svc.cluster.local:8001"
     AZURE_OPENAI_API_VERSION: "2024-02-15-preview"
     LLM_CONFIG_API: "http://neumpapi.{{ default .Release.Namespace }}.svc.cluster.local:8030/llmconfig"
-    MCP_SCM_URL: "http://mcpscm.{{ default .Release.Namespace }}.svc.cluster.local:8002/scm"
+    MCP_SCM_URL: "http://scm-mcp.{{ default .Release.Namespace }}.svc.cluster.local:8002/scm"
     PORT: "{{- .Values.service.PORT }}"
     HOST_PORT: "{{- .Values.service.HOST_PORT }}"
