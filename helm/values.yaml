@@ -1,35 +1,34 @@
+# Flat env vars injected by the deploy workflow (placeholder-resolved)
+env: {}
+
 global:
   codestructure:
-    image: ###codestructure###
-  config:
-    MCP_SCM_URL: "###MCP_SCM_URL###"
-    AZURE_OPENAI_API_VERSION: "###AZURE_OPENAI_API_VERSION###"
-    HOST: "###HOST###"
-    AGENT_PUBLIC_URL: "###AGENT_PUBLIC_URL###"
-    AGENT_BASE_PATH: "###AGENT_BASE_PATH###"
-    KEYCLOAK_BASE_URL: "###KEYCLOAK_BASE_URL###"
-    KEYCLOAK_REALM: "###KEYCLOAK_REALM###"
-    KEYCLOAK_CLIENT_ID: "###KEYCLOAK_CLIENT_ID###"
-    KEYCLOAK_CLIENT_SECRET: "###KEYCLOAK_CLIENT_SECRET###"
-    PORT: "###PORT###"
+    image: ""
+  config: {}
+  secrets:
+    HOST: ""
+    KEYCLOAK_BASE_URL: ""
+    KEYCLOAK_REALM: ""
+    KEYCLOAK_CLIENT_ID: ""
+    KEYCLOAK_CLIENT_SECRET: ""
 
-replicaCount: 1  
+replicaCount: 1
 
 image:
   repository: ""
   tag: ""
   pullPolicy: Always
 
-imagePullSecrets:
-  - name: acr-regcred
-
 service:
   name: codestructure
-  type: ClusterIP            
+  type: ClusterIP
   PORT: 8001
   HOST_PORT: 0.0.0.0
 
-resources: 
+secrets:
+  enabled: true
+
+resources:
   limits:
     cpu: 4000m
     memory: 4000Mi
@@ -37,9 +36,61 @@ resources:
     cpu: 2000m
     memory: 2000Mi
 
+livenessProbe:
+  enabled: false
+  path: /.well-known/agent.json
+  initialDelaySeconds: 30
+  periodSeconds: 20
+
+readinessProbe:
+  enabled: false
+  path: /.well-known/agent.json
+  initialDelaySeconds: 15
+  periodSeconds: 10
+
 ingress:
   enabled: false
   className: "nginx"
-  host: "###HOST###"
+  host: ""
   path: /codestructure
   pathType: ImplementationSpecific
+
+networkPolicy:
+  enabled: false
+
+pdb:
+  enabled: false
+  minAvailable: 1
+
+hpa:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 10
+  # average total CPU usage per pod (1-100)
+  targetCPUUtilizationPercentage: 80
+  # average memory usage per pod (100Mi-1Gi)
+  # targetMemoryUtilizationPercentage: 80
+
+secrets:
+  create: true
+
+###########Configmap File Values###############
+
+configmap:
+  create: true
+  # The name of the configmap to use.
+  # If not set and create is true, a name is generated using the fullname template
+  name: codestructure-configmap
+  setImmutable: false
+  # Annotations to add to the configmap
+  annotations: {}
+  configmapFromValues:
+    enabled: true
+  configmapContents:
+    AGENT_BASE_PATH: "/codestructure"
+    AGENT_PUBLIC_URL: "http://codestructure.{{ default .Release.Namespace }}.svc.cluster.local:8001"
+    AZURE_OPENAI_API_VERSION: "2024-02-15-preview"
+    LLM_CONFIG_API: "http://neumpapi.{{ default .Release.Namespace }}.svc.cluster.local:8030/llmconfig"
+    MCP_SCM_URL: "http://mcpscm.{{ default .Release.Namespace }}.svc.cluster.local:8002/scm"
+    PORT: "{{- .Values.service.PORT }}"
+    HOST_PORT: "{{- .Values.service.HOST_PORT }}"
