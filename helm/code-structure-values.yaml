@@ -2,15 +2,9 @@ global:
   codestructure:
     image: ###codestructure###
   config:
-    MCP_SCM_URL: "###MCP_SCM_URL###"
-    AZURE_OPENAI_API_VERSION: "###AZURE_OPENAI_API_VERSION###"
     HOST: "###HOST###"
-    AGENT_PUBLIC_URL: "###AGENT_PUBLIC_URL###"
-    AGENT_BASE_PATH: "###AGENT_BASE_PATH###"
     KEYCLOAK_BASE_URL: "###KEYCLOAK_BASE_URL###"
     KEYCLOAK_REALM: "###KEYCLOAK_REALM###"
     KEYCLOAK_CLIENT_ID: "###KEYCLOAK_CLIENT_ID###"
     KEYCLOAK_CLIENT_SECRET: "###KEYCLOAK_CLIENT_SECRET###"
-    PORT: "###PORT###"
     HOST_PORT: "###HOST_PORT###"
-    LLM_CONFIG_API: "###LLM_CONFIG_API###"
