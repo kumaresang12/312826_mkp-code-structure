@@ -1,0 +1,34 @@
+apiVersion: riai.accenture.com/v1
+kind: PlaceholderValues
+metadata:
+  name: code-structure
+
+values:
+  ###### From SSM Parameter Store ###############################
+  # ${ENVIRONMENT} is replaced at deploy time with the actual environment name
+  # (e.g., devops11, dev01, prod01)
+  KEYCLOAK_CLIENT_ID:     "ssm:///${ENVIRONMENT}/riai/marketplace/keycloak/backend_client_id"
+  KEYCLOAK_CLIENT_SECRET: "ssm:///${ENVIRONMENT}/riai/marketplace/keycloak/backend_client_secret"
+  KEYCLOAK_REALM:         "ssm:///${ENVIRONMENT}/riai/keycloak/realm_name"
+  KEYCLOAK_BASE_URL:      "ssm:///${ENVIRONMENT}/riai/keycloak/external_url"
+  HOST:                   "ssm:///${ENVIRONMENT}/riai/marketplace/external_url"
+
+  #### From GitHub Secrets ###################################
+
+  ##### From workflow environment #################################
+  # Set by the environment config files in 312826_ci-cd (environments/*.yaml)
+  ENVIRONMENT: "env://ENVIRONMENT"
+
+# Suggested values for local development only — never used by CI/CD
+localDefaults:
+  KEYCLOAK_CLIENT_ID:       "code-structure-client"
+  KEYCLOAK_CLIENT_SECRET:   "dev-secret"
+  KEYCLOAK_REALM:           "keycloak"
+  KEYCLOAK_BASE_URL:        "http://localhost:8080"
+  HOST:                     "http://localhost:8001"
+  MCP_SCM_URL:              "http://localhost:9000"
+  AZURE_OPENAI_API_VERSION: "api_version"
+  AGENT_PUBLIC_URL:         "http://localhost:8001"
+  AGENT_BASE_PATH:          "/codestructure"
+  LLM_CONFIG_API:           "http://localhost:11434"
+  ENVIRONMENT:              "local"

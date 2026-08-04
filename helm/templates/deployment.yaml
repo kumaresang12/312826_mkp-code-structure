@@ -1,27 +1,52 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: codestructure
+  name: {{ include "codestructure.name" . }}
 spec:
   replicas: {{ .Values.replicaCount }}
   selector:
     matchLabels:
-      app: codestructure
+      app: {{ include "codestructure.name" . }}
   template:
     metadata:
       labels:
-        app: codestructure
+        app: {{ include "codestructure.name" . }}
+        app.kubernetes.io/name: code-structure
     spec:
-      imagePullSecrets:
-        {{- toYaml .Values.imagePullSecrets | nindent 8 }}
       containers:
         - name: codestructure
-          image: "{{ default .Values.global.codestructure.image }}"
+          {{- if and .Values.image.repository .Values.image.tag }}
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
+          {{- else if .Values.global.codestructure.image }}
+          image: "{{ .Values.global.codestructure.image }}"
+          {{- else }}
+          image: "{{ .Values.image.repository }}:{{ .Values.image.tag | default .Chart.AppVersion }}"
+          {{- end }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
           ports:
-            - containerPort: 8501
+            - containerPort: {{ .Values.service.PORT }}
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
           env: []
           envFrom:
-          - secretRef:
-              name: codestructure-secrets
+            - configMapRef:
+                name: {{ include "codestructure.name" . }}-configmap
+            - secretRef:
+                name: {{ include "codestructure.name" . }}-secrets
+          {{- if .Values.livenessProbe.enabled }}
+          livenessProbe:
+            httpGet:
+              path: {{ .Values.livenessProbe.path }}
+              port: {{ .Values.service.port }}
+            initialDelaySeconds: {{ .Values.livenessProbe.initialDelaySeconds }}
+            periodSeconds: {{ .Values.livenessProbe.periodSeconds }}
+          {{- end }}
+          {{- if .Values.readinessProbe.enabled }}
+          readinessProbe:
+            httpGet:
+              path: {{ .Values.readinessProbe.path }}
+              port: {{ .Values.service.port }}
+            initialDelaySeconds: {{ .Values.readinessProbe.initialDelaySeconds }}
+            periodSeconds: {{ .Values.readinessProbe.periodSeconds }}
+          {{- end }}
+
