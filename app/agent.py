@@ -26,39 +26,52 @@ SUPPORTED_EXT = (".py", ".js", ".ts", ".go", ".java")
 CHUNK_SIZE = 10
 
 
+azure_cfg = None
+client = None
+DEPLOYMENT = None
+
 try:
     llm_payload = fetch_llm_configs()
 
     if llm_payload["status_code"] != 200:
-        raise RuntimeError(llm_payload["status_message"])
+        logger.error(
+            "Failed to fetch LLM configs from Marketplace: %s",
+            llm_payload["status_message"],
+        )
+    else:
+        configs = llm_payload.get("data", [])
 
-    configs = llm_payload["data"]
-    if not configs:
-        raise RuntimeError("No LLM configs returned from Marketplace")
+        if not configs:
+            logger.error("No LLM configs returned from Marketplace")
+        else:
+            azure_cfg = next(
+                (
+                    cfg
+                    for cfg in configs
+                    if cfg["provider"].lower().startswith("azure")
+                ),
+                None,
+            )
 
-    azure_cfg = next(
-        cfg for cfg in configs
-        if cfg["provider"].lower().startswith("azure")
-    )
+            if azure_cfg is None:
+                logger.error("No Azure LLM configuration found")
+            else:
+                client = AzureOpenAI(
+                    api_key=azure_cfg["token"],
+                    azure_endpoint=azure_cfg["endpoint"],
+                    api_version=os.getenv("AZURE_OPENAI_API_VERSION"),
+                )
 
-    client = AzureOpenAI(
-        api_key=azure_cfg["token"],
-        azure_endpoint=azure_cfg["endpoint"],
-        api_version=os.getenv("AZURE_OPENAI_API_VERSION"),
-    )
+                DEPLOYMENT = azure_cfg["model"]
 
-    DEPLOYMENT = azure_cfg["model"]
-
-    logger.info(
-        "Agent initialized via Marketplace | provider=%s model=%s",
-        azure_cfg["provider"],
-        DEPLOYMENT,
-    )
+                logger.info(
+                    "Agent initialized via Marketplace | provider=%s model=%s",
+                    azure_cfg["provider"],
+                    DEPLOYMENT,
+                )
 
 except Exception:
-    logger.exception("Failed to initialize LLM from Marketplace")
-    raise
-
+    logger.exception("Failed to initialize LLM from Marketplace. Continuing without LLM.")
 
 LLM_PROMPT = """
 You are an architectural runtime analysis agent.

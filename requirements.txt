@@ -4,7 +4,7 @@
 
 fastapi==0.129.0
 uvicorn==0.41.0
-gitpython==3.1.50
+gitpython==3.1.52
 openai==2.21.0
 python-dotenv==1.2.2
 pydantic==2.12.5
